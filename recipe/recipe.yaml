@@ -74,7 +74,6 @@ outputs:
           then:
             - python
             - cross-python_${{ target_platform }}
-            - qt6-main
         - cmake
         - ninja
         - meson
@@ -90,7 +89,6 @@ outputs:
         - ${{ compiler('c') }}
         - ${{ stdlib('c') }}
       host:
-        - libgl-devel
         - python
         - pybind11
         - jinja2
@@ -103,7 +101,6 @@ outputs:
         - libevent
         - libdrm
         - libtiff
-        - qt6-main
         - libjpeg-turbo
         - yaml
         - libunwind
@@ -124,8 +121,6 @@ outputs:
             - libcamera
       - script:
           - cam -l
-          # qcam -h would need a full X environment; just check it exists
-          - which qcam
           - if: unix
             then: libcamerify -h
           # Verify env variables are set and point to existing directories
@@ -154,6 +149,67 @@ outputs:
             - lib/libcamera.so
           include:
             - libcamera/libcamera/libcamera.h
+
+  # The Qt viewer, split out so that libcamera does not pull in Qt
+  - package:
+      name: libcamera-qcam
+    build:
+      string: h${{ hash }}_${{ build_number }}_${{ variant }}
+      script: build-qcam.sh
+      dynamic_linking:
+        # Linked against the libcamera from its own build tree; at runtime these
+        # come from the libcamera package pinned below.
+        missing_dso_allowlist:
+          - "*libcamera.so*"
+          - "*libcamera-base.so*"
+    requirements:
+      build:
+        - if: build_platform != target_platform
+          then:
+            - qt6-main
+        - ninja
+        # no python here: it would build this output once per python version
+        - meson
+        - ply
+        - pyyaml
+        - jinja2
+        - pkgconf
+        - patchelf
+        - ${{ compiler('cxx') }}
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+      host:
+        - libgl-devel
+        - qt6-main
+        - libtiff
+        # needed to build libcamera itself, qcam does not link to these
+        - libudev
+        - libudev1
+        - yaml
+        - libunwind
+        - openssl
+        - if: aarch64
+          then:
+            - libpisp
+      run:
+        # Not exact because of the python build matrix, see libcamera-rpi
+        - libcamera ==${{ libcamera_version }} *_${{ rpi_build_number if variant == "rpi_fork" else upstream_build_number }}_${{ variant }}
+      ignore_run_exports:
+        from_package:
+          # only the headers are used, qt6-main brings in libgl
+          - libgl-devel
+          - libudev
+          - libudev1
+          - yaml
+          - libunwind
+          - openssl
+          - if: aarch64
+            then: libpisp
+    tests:
+      - script:
+          - QT_QPA_PLATFORM=offscreen qcam --help
+    about:
+      summary: Qt-based camera viewer for libcamera
 
   - package:
       name: libcamera-rpi
