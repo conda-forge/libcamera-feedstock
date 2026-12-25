@@ -3,12 +3,30 @@ About libcamera-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/libcamera-feedstock/blob/main/LICENSE.txt)
 
+
+About libcamera
+---------------
+
 Home: https://libcamera.org/index.html
 
 Package license: LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause AND MIT AND Apache-2.0 AND CC0-1.0 AND CC-BY-SA-4.0 AND CC-BY-4.0
 
 
 Summary: An open source camera stack and framework for Linux, Android, and ChromeOS
+
+Development: https://git.libcamera.org/libcamera/libcamera.git/
+
+Documentation: https://libcamera.org/introduction.html
+
+About libcamera-qcam
+--------------------
+
+Home: https://libcamera.org/index.html
+
+Package license: LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause AND MIT AND Apache-2.0 AND CC0-1.0 AND CC-BY-SA-4.0 AND CC-BY-4.0
+
+
+Summary: Qt-based camera viewer for libcamera
 
 Development: https://git.libcamera.org/libcamera/libcamera.git/
 
@@ -34,6 +52,7 @@ Current release info
 | Name | Downloads | Version | Platforms |
 | --- | --- | --- | --- |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-libcamera-green.svg)](https://anaconda.org/conda-forge/libcamera) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/libcamera.svg)](https://anaconda.org/conda-forge/libcamera) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/libcamera.svg)](https://anaconda.org/conda-forge/libcamera) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/libcamera.svg)](https://anaconda.org/conda-forge/libcamera) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-libcamera--qcam-green.svg)](https://anaconda.org/conda-forge/libcamera-qcam) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/libcamera-qcam.svg)](https://anaconda.org/conda-forge/libcamera-qcam) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/libcamera-qcam.svg)](https://anaconda.org/conda-forge/libcamera-qcam) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/libcamera-qcam.svg)](https://anaconda.org/conda-forge/libcamera-qcam) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-libcamera--rpi-green.svg)](https://anaconda.org/conda-forge/libcamera-rpi) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/libcamera-rpi.svg)](https://anaconda.org/conda-forge/libcamera-rpi) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/libcamera-rpi.svg)](https://anaconda.org/conda-forge/libcamera-rpi) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/libcamera-rpi.svg)](https://anaconda.org/conda-forge/libcamera-rpi) |
 
 Installing libcamera
@@ -53,7 +72,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install libcamera libcamera-rpi
+conda install libcamera libcamera-qcam libcamera-rpi
 ```
 
 </details>
@@ -62,7 +81,7 @@ conda install libcamera libcamera-rpi
 <summary>With mamba</summary>
 
 ```
-mamba install libcamera libcamera-rpi
+mamba install libcamera libcamera-qcam libcamera-rpi
 ```
 
 </details>
@@ -72,9 +91,9 @@ mamba install libcamera libcamera-rpi
 
 ```
 # for adding to your local project
-pixi add libcamera libcamera-rpi
+pixi add libcamera libcamera-qcam libcamera-rpi
 # for installing globally
-pixi global install libcamera libcamera-rpi
+pixi global install libcamera libcamera-qcam libcamera-rpi
 ```
 
 </details>

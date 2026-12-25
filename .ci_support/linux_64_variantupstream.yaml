@@ -24,8 +24,6 @@ gst_plugins_base:
 - '1.28'
 gstreamer:
 - '1.28'
-libboost_devel:
-- '1.90'
 libevent:
 - 2.1.13
 libjpeg_turbo:
@@ -44,6 +42,10 @@ pin_run_as_build:
     max_pin: x.x
 python:
 - 3.11.* *_cpython
+- 3.12.* *_cpython
+- 3.13.* *_cp313
+- 3.14.* *_cp314
+- 3.15.* *_cp315
 qt6_main:
 - '6.11'
 sdl2:
