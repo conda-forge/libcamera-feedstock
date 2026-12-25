@@ -24,8 +24,6 @@ gst_plugins_base:
 - '1.28'
 gstreamer:
 - '1.28'
-libboost_devel:
-- '1.90'
 libevent:
 - 2.1.13
 libjpeg_turbo:
