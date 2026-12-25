@@ -38,51 +38,15 @@ description = "List contents of all packages found in rattler-build build direct
 [feature.build.tasks.build]
 cmd = "rattler-build build --recipe recipe"
 description = "Build libcamera-feedstock directly (without setup scripts), no particular variant specified"
-[feature.build.tasks."build-linux_64_python3.11.____cpythonvariantupstream"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_python3.11.____cpythonvariantupstream.yaml --target-platform linux-64"
-description = "Build libcamera-feedstock with variant linux_64_python3.11.____cpythonvariantupstream directly (without setup scripts)"
-[feature.build.tasks."debug-linux_64_python3.11.____cpythonvariantupstream"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_python3.11.____cpythonvariantupstream.yaml --target-platform linux-64"
-description = "Debug libcamera-feedstock with variant linux_64_python3.11.____cpythonvariantupstream directly (without setup scripts)"
-[feature.build.tasks."inspect-linux_64_python3.11.____cpythonvariantupstream"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_python3.11.____cpythonvariantupstream.yaml"
-description = "List contents of libcamera-feedstock packages built for variant linux_64_python3.11.____cpythonvariantupstream"
-[feature.build.tasks."build-linux_64_python3.12.____cpythonvariantupstream"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_python3.12.____cpythonvariantupstream.yaml --target-platform linux-64"
-description = "Build libcamera-feedstock with variant linux_64_python3.12.____cpythonvariantupstream directly (without setup scripts)"
-[feature.build.tasks."debug-linux_64_python3.12.____cpythonvariantupstream"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_python3.12.____cpythonvariantupstream.yaml --target-platform linux-64"
-description = "Debug libcamera-feedstock with variant linux_64_python3.12.____cpythonvariantupstream directly (without setup scripts)"
-[feature.build.tasks."inspect-linux_64_python3.12.____cpythonvariantupstream"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_python3.12.____cpythonvariantupstream.yaml"
-description = "List contents of libcamera-feedstock packages built for variant linux_64_python3.12.____cpythonvariantupstream"
-[feature.build.tasks."build-linux_64_python3.13.____cp313variantupstream"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_python3.13.____cp313variantupstream.yaml --target-platform linux-64"
-description = "Build libcamera-feedstock with variant linux_64_python3.13.____cp313variantupstream directly (without setup scripts)"
-[feature.build.tasks."debug-linux_64_python3.13.____cp313variantupstream"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_python3.13.____cp313variantupstream.yaml --target-platform linux-64"
-description = "Debug libcamera-feedstock with variant linux_64_python3.13.____cp313variantupstream directly (without setup scripts)"
-[feature.build.tasks."inspect-linux_64_python3.13.____cp313variantupstream"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_python3.13.____cp313variantupstream.yaml"
-description = "List contents of libcamera-feedstock packages built for variant linux_64_python3.13.____cp313variantupstream"
-[feature.build.tasks."build-linux_64_python3.14.____cp314variantupstream"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_python3.14.____cp314variantupstream.yaml --target-platform linux-64"
-description = "Build libcamera-feedstock with variant linux_64_python3.14.____cp314variantupstream directly (without setup scripts)"
-[feature.build.tasks."debug-linux_64_python3.14.____cp314variantupstream"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_python3.14.____cp314variantupstream.yaml --target-platform linux-64"
-description = "Debug libcamera-feedstock with variant linux_64_python3.14.____cp314variantupstream directly (without setup scripts)"
-[feature.build.tasks."inspect-linux_64_python3.14.____cp314variantupstream"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_python3.14.____cp314variantupstream.yaml"
-description = "List contents of libcamera-feedstock packages built for variant linux_64_python3.14.____cp314variantupstream"
-[feature.build.tasks."build-linux_64_python3.15.____cp315variantupstream"]
-cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_python3.15.____cp315variantupstream.yaml --target-platform linux-64"
-description = "Build libcamera-feedstock with variant linux_64_python3.15.____cp315variantupstream directly (without setup scripts)"
-[feature.build.tasks."debug-linux_64_python3.15.____cp315variantupstream"]
-cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_python3.15.____cp315variantupstream.yaml --target-platform linux-64"
-description = "Debug libcamera-feedstock with variant linux_64_python3.15.____cp315variantupstream directly (without setup scripts)"
-[feature.build.tasks."inspect-linux_64_python3.15.____cp315variantupstream"]
-cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_python3.15.____cp315variantupstream.yaml"
-description = "List contents of libcamera-feedstock packages built for variant linux_64_python3.15.____cp315variantupstream"
+[feature.build.tasks."build-linux_64_variantupstream"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/linux_64_variantupstream.yaml --target-platform linux-64"
+description = "Build libcamera-feedstock with variant linux_64_variantupstream directly (without setup scripts)"
+[feature.build.tasks."debug-linux_64_variantupstream"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_64_variantupstream.yaml --target-platform linux-64"
+description = "Debug libcamera-feedstock with variant linux_64_variantupstream directly (without setup scripts)"
+[feature.build.tasks."inspect-linux_64_variantupstream"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_variantupstream.yaml"
+description = "List contents of libcamera-feedstock packages built for variant linux_64_variantupstream"
 [feature.build.tasks."build-linux_aarch64_variantrpi_fork"]
 cmd = "rattler-build build --recipe recipe -m .ci_support/linux_aarch64_variantrpi_fork.yaml --target-platform linux-aarch64"
 description = "Build libcamera-feedstock with variant linux_aarch64_variantrpi_fork directly (without setup scripts)"
